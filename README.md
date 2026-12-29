@@ -198,6 +198,12 @@ The unlabelled inference test has no gold answers, so its accuracy is unknown.
 
 Performance varies across reasoning families, with calendar, coding, scheduling, and seating arrangement remaining challenging.
 
-## 13. Technical Report
+13. Technical Report
 
-See [`TECHN
+See TECHNICAL_REPORT.md for the methodology, experiments, ablations, error analysis, compute usage, and model/data disclosure.
+
+14. Team
+
+Project: Small Brain, Big Reasoning
+Event: Innov-AI-tion 2027
+Institution: IIT Hyderabad
