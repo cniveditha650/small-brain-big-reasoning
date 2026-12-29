@@ -71,9 +71,11 @@ def load_model(device=0):
     dtype_kw = "dtype" if (major, minor) >= (4, 56) else "torch_dtype"
     model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, device_map={"": device}, **{dtype_kw: torch.float16})
     if ADAPTER:
-        import peft.tuners.lora.torchao as _peft_torchao
-        _peft_torchao.is_torchao_available = lambda: False
-        from peft import PeftModel
+        import peft.import_utils as _peft_import_utils
+_peft_import_utils.is_torchao_available = lambda: False
+import peft.tuners.lora.torchao as _peft_torchao
+_peft_torchao.is_torchao_available = lambda: False
+from peft import PeftModel
         model = PeftModel.from_pretrained(model, ADAPTER).merge_and_unload()
     return tok, model.eval()
 
