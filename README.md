@@ -1,43 +1,43 @@
 # Small Brain, Big Reasoning
-
-**IIT Hyderabad Innov-AI-tion 2027 — Small Brain, Big Reasoning**
+## IIT Hyderabad Innov-AI-tion 2027
 
 ## 1. Project Overview
 
-This project fine-tunes Qwen3-1.7B using Low-Rank Adaptation (LoRA) for logical reasoning and structured puzzle-solving tasks.
+This project fine-tunes Qwen3-1.7B for structured reasoning tasks using supervised fine-tuning (SFT) with Low-Rank Adaptation (LoRA) on the competition training data.
 
-The objective is to develop a compact language model capable of solving arithmetic, blood relations, calendar, coding, direction, scheduling, seating arrangement and number-series problems.
+The model addresses eight reasoning families: arithmetic, blood relations, calendar, coding, direction, scheduling, seating arrangement and number series.
 
 ## 2. Final Model
 
 - **Base model:** Qwen3-1.7B
 - **Parameters:** 1,720,574,976
-- **Fine-tuning:** LoRA Supervised Fine-Tuning (SFT)
-- **Training examples:** 50,000
+- **Training dataset:** 50,000 examples
+- **Fine-tuning:** LoRA / SFT
+- **Final training loss:** 0.078252
 - **Epochs:** 1
-- **LoRA rank:** 8
 - **Learning rate:** 0.0002
+- **LoRA rank:** 8
 - **Maximum sequence length:** 1024
 - **Micro batch size:** 1
 - **Gradient accumulation:** 16
-- **Inference mode:** Non-thinking mode
+- **Inference mode:** Non-thinking (`enable_thinking=False`)
+- **Final adapter:** Experiment 5, 50K
 
-## 3. Evaluation Results
+## 3. Evaluation
 
-Final labelled development-set accuracy:
+The final model achieved **72.00% accuracy (720/1000)** on the labelled development set.
 
-**72.00% (720/1000)**
-
-| Problem family | Accuracy |
-|---|---:|
-| Arithmetic | 87.2% |
-| Blood Relations | 88.0% |
-| Calendar | 56.8% |
-| Coding | 52.8% |
-| Direction | 98.4% |
-| Scheduling | 55.2% |
-| Seating | 56.8% |
-| Number Series | 80.8% |
+| Family | Correct | Accuracy |
+|---|---:|---:|
+| Arithmetic | 109/125 | 87.2% |
+| Blood relations | 110/125 | 88.0% |
+| Calendar | 71/125 | 56.8% |
+| Coding | 66/125 | 52.8% |
+| Direction | 123/125 | 98.4% |
+| Scheduling | 69/125 | 55.2% |
+| Seating | 71/125 | 56.8% |
+| Series | 101/125 | 80.8% |
+| **Overall** | **720/1000** | **72.0%** |
 
 ## 4. Repository Structure
 
@@ -62,23 +62,27 @@ small-brain-big-reasoning/
 └── TECHNICAL_REPORT.pdf
 ```
 
-## 5. Installation
+## 5. Environment Setup
 
-Python and the required PyTorch, Transformers and PEFT packages are needed.
+The project was developed and tested in a Kaggle GPU environment.
 
-Install dependencies:
+Install the required Python dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Download or obtain access to the base Qwen3-1.7B model and the final 50K LoRA adapter.
+The recorded environment used:
+- PyTorch 2.11.0+cu130
+- Transformers 5.20.2
+- PEFT 0.21.2
+- CUDA-enabled GPU environment
 
-Place the model files in the required weights directory.
+Use compatible versions when reproducing the experiments.
 
 ## 6. Training Reproduction
 
-The final model was trained using the official starter-kit training script with checkpoint-saving modifications.
+The final model was trained for one epoch on 50,000 competition training examples using LoRA-based SFT.
 
 Training configuration:
 
@@ -96,13 +100,15 @@ python train_sft_checkpointed_recovered.py \
   --grad-accum 16
 ```
 
-Checkpoint saving was configured every 100 steps, retaining at most two checkpoints.
+Checkpoint configuration:
+- Save every 100 steps.
+- Retain at most two checkpoints.
 
-See the `training/` and `logs/` directories for the recovered training script and recorded training information.
+The supplied training script is reconstructed from the official starter-kit script and the documented checkpoint-saving modification. The original training run's configuration and metrics are preserved in `logs/`.
 
 ## 7. Inference
 
-Run the model using the organiser-compatible command:
+Run the final model using the organiser-compatible command:
 
 ```bash
 python solve.py \
@@ -117,7 +123,7 @@ Expected output files:
 - `out/generations.jsonl`
 - `out/run_info.json`
 
-The inference script uses the base model and the trained LoRA adapter.
+The inference process uses the Qwen3-1.7B base model and the final Experiment 5 LoRA adapter.
 
 ## 8. Model Weights and Integrity
 
@@ -125,45 +131,53 @@ The final model consists of the Qwen3-1.7B base model and the Experiment 5 50K L
 
 - **Adapter SHA256:** `da0dad5bb08b3fcd110265bfa00e84e472d6988907f7e01ff5bebc30e8641be5`
 - **Base model:** Qwen3-1.7B
-- **Weights download:** To be added.
-- **Base model shard hashes:** See the final submission integrity records.
+- **Base model download:** [Add fixed-version model link]
+- **Adapter download:** [Add fixed-version adapter link]
+- **Base model shard hashes:** Recorded in the final submission integrity records.
 
-## 9. Validation
+Preserve the exact base model and adapter versions when reproducing the results.
+
+## 9. Inference Verification
 
 The final inference script was tested on 1,000 unlabelled development questions using one NVIDIA Tesla T4 GPU.
 
-- Questions processed: 1,000
-- Non-empty predictions: 1,000
+- Runtime: 916.2 seconds
+- Average generated tokens: 165 per question
+- Non-empty predictions: 1,000/1,000
 - Empty predictions: 0
-- Mean generated tokens per puzzle: 165
-- Runtime: approximately 916 seconds
-- Official starter-kit validator: VALID
+- Official format validator: VALID
 
-This test verifies inference execution and output formatting. It does not represent accuracy on the unlabelled dataset.
+This test verifies inference execution and output format. It does not establish accuracy on the unlabelled dataset.
 
-## 10. Hardware and Software
+## 10. Hardware and Compute
 
-Training and evaluation were performed in Kaggle environments.
+Training and evaluation were performed using Kaggle GPU environments.
 
-- GPU: NVIDIA Tesla T4
-- Framework: PyTorch
-- Transformers
-- PEFT
-- CUDA-enabled environment
+The final training run used one epoch. Training configuration, recorded metrics, and available logs are included in the `logs/` directory.
 
-Recorded environment versions and training details are provided in the logs.
+Exact hardware allocation and GPU-hour details should be taken from the final training records.
 
-## 11. Data and Model Disclosure
+## 11. Dataset and Model Disclosure
 
-- Base model: Qwen3-1.7B.
-- Training data: Official Small Brain, Big Reasoning starter-kit training dataset, using 50,000 examples.
-- Fine-tuning: LoRA-based supervised fine-tuning.
-- No external solver or tool-based reasoning is used during inference.
+- **Base model:** Qwen3-1.7B.
+- **Training data:** Official Small Brain, Big Reasoning competition starter-kit training dataset, using 50,000 examples.
+- **Fine-tuning method:** LoRA-based supervised fine-tuning.
+- **Additional external datasets:** [Disclose any actually used, or state none after verification.]
 
-Dataset access and model-weight download references will be provided separately.
+Dataset access instructions: See `data/README.md`.
 
-## 12. Team
+## 12. Limitations
 
-Project: Small Brain, Big Reasoning  
-Event: Innov-AI-tion 2027, IIT Hyderabad
+The reported 72.00% is labelled development-set accuracy, not a competition leaderboard score or hidden-test result.
 
+The unlabelled inference test has no gold answers, so its accuracy is unknown.
+
+## 13. Technical Report
+
+See `TECHNICAL_REPORT.pdf` for the methodology, experiments, ablations, error analysis, compute usage and model/data disclosure.
+
+## 14. Team
+
+**Project:** Small Brain, Big Reasoning  
+**Event:** Innov-AI-tion 2027  
+**Institution:** IIT Hyderabad
