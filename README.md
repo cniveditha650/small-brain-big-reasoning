@@ -74,9 +74,7 @@ The project was developed and tested in a Kaggle GPU environment.
 
 Install the Python dependencies:
 
-```bash
 pip install -r requirements.txt
-```
 
 The recorded environment used:
 
@@ -93,7 +91,6 @@ The final model was trained for one epoch on 50,000 competition training example
 
 Training configuration:
 
-```bash
 python training/train_sft_checkpointed_recovered.py \
   --model /path/to/qwen3-1.7b \
   --train /path/to/train.jsonl \
@@ -105,7 +102,6 @@ python training/train_sft_checkpointed_recovered.py \
   --max-len 1024 \
   --micro-bs 1 \
   --grad-accum 16
-```
 
 Checkpoint configuration:
 
@@ -122,12 +118,10 @@ The weights are provided in a flattened layout containing the base model and ada
 
 Run inference using the organiser-compatible command:
 
-```bash
 python solve.py \
   --input test_inputs.jsonl \
   --output-dir out/ \
   --weights-dir weights/
-```
 
 Expected output files:
 
