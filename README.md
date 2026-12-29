@@ -72,9 +72,11 @@ The inference script generates its output files in the specified output director
 
 The project was developed and tested in a Kaggle GPU environment.
 
-Install the Python dependencies:
+Install the required Python dependencies:
 
+```bash
 pip install -r requirements.txt
+```
 
 The recorded environment used:
 
@@ -91,6 +93,7 @@ The final model was trained for one epoch on 50,000 competition training example
 
 Training configuration:
 
+```bash
 python training/train_sft_checkpointed_recovered.py \
   --model /path/to/qwen3-1.7b \
   --train /path/to/train.jsonl \
@@ -102,6 +105,7 @@ python training/train_sft_checkpointed_recovered.py \
   --max-len 1024 \
   --micro-bs 1 \
   --grad-accum 16
+```
 
 Checkpoint configuration:
 
@@ -118,10 +122,12 @@ The weights are provided in a flattened layout containing the base model and ada
 
 Run inference using the organiser-compatible command:
 
+```bash
 python solve.py \
   --input test_inputs.jsonl \
   --output-dir out/ \
   --weights-dir weights/
+```
 
 Expected output files:
 
@@ -180,7 +186,8 @@ The recorded training configuration, metrics, and logs are included in the `trai
 - **Additional external training datasets:** None.
 - **Inference:** Uses the base model and trained LoRA adapter.
 
-**Model weights and dataset files:**  
+**Model weights and dataset files:**
+
 https://www.kaggle.com/datasets/nivedithaaaaaaaac/small-brain-big-reasoning
 
 ## 12. Limitations
@@ -193,10 +200,4 @@ Performance varies across reasoning families, with calendar, coding, scheduling,
 
 ## 13. Technical Report
 
-See [`TECHNICAL_REPORT.md`](TECHNICAL_REPORT.md) for the methodology, experiments, ablations, error analysis, compute usage, and model/data disclosure.
-
-## 14. Team
-
-**Project:** Small Brain, Big Reasoning  
-**Event:** Innov-AI-tion 2027  
-**Institution:** IIT Hyderabad
+See [`TECHN
