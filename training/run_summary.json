@@ -1,0 +1,23 @@
+{
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "wall_seconds": 36333,
+ "gpu_hours": 20.185,
+ "global_steps": 1563,
+ "weight_sha256": {
+  "adapter/adapter_model.safetensors": "da0dad5bb08b3fcd110265bfa00e84e472d6988907f7e01ff5bebc30e8641be5",
+  "ckpt/checkpoint-1500/adapter_model.safetensors": "7b524288117f916142d930bde0a72470255f8972a16c9405c9ecfe191553b15f",
+  "ckpt/checkpoint-1500/optimizer.pt": "a7b77f6ab4cc6eb7cb49a4d1af61f891d07a478590acfb797fdf5ebb1766397d",
+  "ckpt/checkpoint-1500/scaler.pt": "ca372268f4fa9335030c0cb7aedb6cdba75f457da50e7a4034abb1a2d0843689",
+  "ckpt/checkpoint-1500/scheduler.pt": "2c4c764b022728d5924b37c5a7a5a029dd3c10e7b249f9c19fd8c1a79e396153",
+  "ckpt/checkpoint-1500/training_args.bin": "e93ac81fb9dc1ad4b87275fbcdaf111537815bd87dbb6cf754d51fe90223ffe8",
+  "ckpt/checkpoint-1563/adapter_model.safetensors": "da0dad5bb08b3fcd110265bfa00e84e472d6988907f7e01ff5bebc30e8641be5",
+  "ckpt/checkpoint-1563/optimizer.pt": "6f6eedcc455435537d89197a67b5213b4cf1d953c3ecc9b4d80b29e84f22d60a",
+  "ckpt/checkpoint-1563/scaler.pt": "e701467b512373db873a416bbcad04794b20cfccdbc879516e937be92100c103",
+  "ckpt/checkpoint-1563/scheduler.pt": "7e1be00e316d7e10c5a3f121f9fdbabaa25dd2588a4ee4b381c24a138a97a891",
+  "ckpt/checkpoint-1563/training_args.bin": "e93ac81fb9dc1ad4b87275fbcdaf111537815bd87dbb6cf754d51fe90223ffe8"
+ },
+ "train_loss": 0.07825202729865213
+}
