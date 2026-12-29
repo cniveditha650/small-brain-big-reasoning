@@ -203,9 +203,14 @@ _ap.add_argument("--output-dir")
 _ap.add_argument("--weights-dir")
 _args, _ = _ap.parse_known_args()  # parse_known_args: also works inside Jupyter
 if _args.weights_dir:
-    BASE_MODEL = os.path.join(_args.weights_dir, "base")
-    _ad = os.path.join(_args.weights_dir, "adapter")
-    ADAPTER = _ad if os.path.isdir(_ad) else None
+    _root = _args.weights_dir
+    _base = os.path.join(_root, "base")
+    _adapter = os.path.join(_root, "adapter")
+
+    BASE_MODEL = _base if os.path.isfile(os.path.join(_base, "config.json")) else _root
+    ADAPTER = _adapter if os.path.isfile(os.path.join(_adapter, "adapter_config.json")) else (
+        _root if os.path.isfile(os.path.join(_root, "adapter_config.json")) else None
+    )
 if _args.output_dir:
     OUTPUT = os.path.join(_args.output_dir, "predictions.csv")
 INPUT = _args.input or os.environ.get("SOLVE_INPUT") or find_input()
